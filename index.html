@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#112923">
+  <title>DSH Link · เชื่อมต่อคอมพิวเตอร์</title>
+  <script src="./mobile.js"></script>
+  <link rel="stylesheet" href="./mobile.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M19 7H9a6 6 0 0 0 0 12h3m3 0h10a6 6 0 0 0 0-12h-3M11 13h12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.2"/></svg>DSH <b>Link</b></div>
+      <div class="state"><i></i><span id="status" role="status">ยังไม่เชื่อมต่อ</span></div>
+    </header>
+    <noscript>ต้องเปิด JavaScript เพื่อใช้งาน WebRTC</noscript>
+    <p id="error" role="alert" hidden></p>
+    <section id="start">
+      <svg class="wire" viewBox="0 0 335 102" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".8" stroke="none" fill="#4e7165"/></pattern></defs>
+        <rect width="335" height="102" rx="10" fill="url(#dots)" stroke="none"/>
+        <rect x="45" y="19" width="36" height="64" rx="7" fill="#112923"/><path d="M59 26h8m-7 50h6"/>
+        <rect x="231" y="23" width="66" height="45" rx="5" fill="#112923"/><path d="M264 68v11m-13 0h26"/>
+        <path d="M92 51h128" opacity=".45" stroke-dasharray="1 7"/><path class="signal" d="M92 51h128" stroke-dasharray="9 119" stroke-width="4"/>
+        <path d="M59 48l4 4 7-8m188 0 4 4 7-8"/>
+      </svg>
+      <div class="step">01 / 03 <span>รับคำเชิญ</span></div>
+      <h1>เชื่อมต่อกับคอมพิวเตอร์</h1>
+      <p>เปิด DSH บนคอมพิวเตอร์ แล้วสร้างคำเชิญ P2P สำหรับมือถือเครื่องนี้</p>
+      <div class="row"><label for="offer">ลิงก์หรือรหัสเชิญ</label><button class="plain" id="paste">วางจากคลิปบอร์ด</button></div>
+      <textarea id="offer" rows="3" maxlength="32768" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" placeholder="วางลิงก์หรือรหัสที่นี่"></textarea>
+      <button class="primary" id="accept">รับคำเชิญ <span aria-hidden="true">→</span></button>
+      <p class="note">รับเฉพาะคำเชิญจากเครื่องที่ไว้ใจ ที่อยู่ IP อาจปรากฏต่อคู่เชื่อมต่อและบริการ Google STUN ที่ใช้ค้นหาเส้นทาง</p>
+    </section>
+    <section id="pair" hidden>
+      <div class="step">02 / 03 <span>ส่งรหัสกลับ</span></div>
+      <h1>ส่งคำตอบให้คอมพิวเตอร์</h1>
+      <p>คัดลอกรหัสนี้ไปวางในช่องคำตอบบนคอมพิวเตอร์ ผ่านช่องทางส่วนตัว อย่าโพสต์รหัสสาธารณะ</p>
+      <label for="answer">รหัสตอบกลับ</label>
+      <textarea id="answer" rows="2" readonly spellcheck="false" autocomplete="off"></textarea>
+      <button class="primary" id="copy">คัดลอกรหัสตอบกลับ</button>
+      <div class="step">03 / 03 <span>ตรวจสอบตัวตน</span></div>
+      <div class="check"><p>รหัสตรวจสอบ</p><strong id="code"></strong></div>
+      <p>เทียบตัวอักษรทั้ง 8 ตัวกับหน้าจอคอมพิวเตอร์ ถ้าตรงกันจึงกดอนุมัติบนคอมพิวเตอร์ ถ้าไม่ตรงให้ตัดการเชื่อมต่อทันที</p>
+    </section>
+    <section id="chat" hidden>
+      <h1>ข้อความส่วนตัว</h1>
+      <p class="note">คุยกับผู้ใช้บนคอมพิวเตอร์โดยตรง ไม่ใช่คำสั่งให้ AI ทำงาน</p>
+      <div id="messages" role="log" aria-label="ข้อความ" aria-live="polite"></div>
+      <p id="info" role="status" hidden></p>
+      <form id="composer">
+        <textarea id="message" rows="2" placeholder="พิมพ์ข้อความ…" aria-label="ข้อความถึงคอมพิวเตอร์" maxlength="4000" autocomplete="off" disabled></textarea>
+        <button id="send" class="primary" disabled>ส่ง</button>
+      </form>
+    </section>
+    <button id="disconnect" hidden>ตัดการเชื่อมต่อ</button>
+    <footer>เชื่อมต่อโดยตรงผ่าน WebRTC · ไม่เก็บประวัติ</footer>
+  </main>
+</body>
+</html>
